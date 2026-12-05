@@ -1,10 +1,10 @@
-const CACHE = 'box-lacrosse-live-v2143-20261205';
-const ASSETS = ['./','./index.html','./app.js','./app.js?v=2143','./league-data.js','./print-rosters.html','./report.html','./report.js','./report.js?v=2143','./manifest.webmanifest','./icon.svg','./716-lacrosse-logo.png'];
+const CACHE = 'box-lacrosse-test-v2144-20261205';
+const ASSETS = ['./','./index.html','./app.js','./app.js?v=2144','./league-data.js','./print-rosters.html','./report.html','./report.js','./report.js?v=2144','./manifest.webmanifest','./icon.svg','./716-lacrosse-logo.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE && key.startsWith('box-lacrosse-live-')).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE && key.startsWith('box-lacrosse-test-')).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
